@@ -38,6 +38,7 @@ jobs:
             docker build -t aws-linux-server-project .
 
             docker run -d \
-              --name aws-dashboard \
-              -p 80:80 \
-              aws-linux-server-project
+  --name aws-dashboard \
+  -p 8080:80 \
+  --restart unless-stopped \
+  aws-linux-server-project
